@@ -1,6 +1,62 @@
 const cursor = document.querySelector('.cursor');
 const follower = document.querySelector('.cursor-follower');
 
+const siteLoader = document.querySelector('.site-loader');
+const loaderWord = document.querySelector('.loader-wrapper');
+let loaderHasChangedWord = false;
+
+const setLoaderWord = (word) => {
+  if (!loaderWord) return;
+
+  loaderWord.dataset.loaderWord = word;
+  loaderWord.setAttribute('aria-label', word);
+  loaderWord.querySelectorAll('.loader-letter').forEach((letter) => letter.remove());
+
+  [...word].forEach((character, index) => {
+    const letter = document.createElement('span');
+    letter.className = 'loader-letter';
+    letter.style.setProperty('--letter-index', index);
+    letter.textContent = character;
+    loaderWord.insertBefore(letter, loaderWord.querySelector('.loader'));
+  });
+};
+
+const loaderWordTimer = window.setTimeout(() => {
+  if (siteLoader?.classList.contains('site-loader--leaving')) return;
+
+  loaderHasChangedWord = true;
+  setLoaderWord('PORSCHE');
+}, 1200);
+
+const dismissLoader = () => {
+  window.clearTimeout(loaderWordTimer);
+
+  const visibleFor = loaderHasChangedWord ? 350 : 700;
+  window.setTimeout(() => {
+    document.body.classList.remove('is-loading');
+    siteLoader?.classList.add('site-loader--leaving');
+  }, visibleFor);
+};
+
+if (document.readyState === 'complete') {
+  dismissLoader();
+} else {
+  window.addEventListener('load', dismissLoader, { once: true });
+}
+
+const statementNodes = document.querySelectorAll('.statement-node');
+
+const placeStatementNode = (node, withDelay = false) => {
+  node.style.setProperty('--node-x', `${8 + Math.random() * 84}%`);
+  node.style.setProperty('--node-y', `${12 + Math.random() * 76}%`);
+  if (withDelay) node.style.setProperty('--node-delay', `${Math.random() * -5}s`);
+};
+
+statementNodes.forEach((node) => {
+  placeStatementNode(node, true);
+  node.addEventListener('animationiteration', () => placeStatementNode(node));
+});
+
 document.addEventListener('mousemove', (event) => {
   if (!cursor || !follower) return;
 

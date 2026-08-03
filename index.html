@@ -10,7 +10,18 @@
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/src/styles/main.css">
 </head>
-<body>
+<body class="is-loading">
+    <!-- Loading screen -->
+    <div class="site-loader" role="status" aria-live="polite" aria-label="Carregando WRK7">
+        <div class="loader-wrapper" data-loader-word="WRK7" aria-hidden="true">
+            <span class="loader-letter" style="--letter-index: 0">W</span>
+            <span class="loader-letter" style="--letter-index: 1">R</span>
+            <span class="loader-letter" style="--letter-index: 2">K</span>
+            <span class="loader-letter" style="--letter-index: 3">7</span>
+            <div class="loader"></div>
+        </div>
+    </div>
+
     <!-- Custom Cursor -->
     <div class="cursor"></div>
     <div class="cursor-follower"></div>
@@ -32,7 +43,7 @@
     <!-- Hero Section -->
     <header class="hero" id="inicio">
         <div class="hero__image-wrapper">
-            <img class="hero__image" src="/assets/images/porsche-hero.png" alt="Porsche esportivo em ambiente escuro com placa WRK7">
+            <img class="hero__image" src="/assets/images/porsche-hero.webp" alt="Porsche esportivo em ambiente escuro com placa WRK7">
         </div>
 
         <div class="container hero__content">
@@ -284,26 +295,28 @@
             <div class="about-intro">
                 <div class="about-manifesto">
                     <p class="about-kicker"><span>02</span> Sobre mim</p>
-                    <h2>Eu sou a WRK7<span>.</span></h2>
-                    <p>Tecnologia com<br>propósito, estética<br>e impacto<span>.</span></p>
+                    <h2>Wesley <span>Gomes</span></h2>
+                    <p>Desenvolvedor de sistemas,<br>automações e produtos digitais<span>.</span></p>
                 </div>
                 <div class="about-copy">
-                    <p class="about-copy__lead">A WRK7 é a minha identidade como desenvolvedor, uma assinatura para sistemas, automações, produtos digitais e experiências visuais construídas para resolver problemas reais e também impressionar.</p>
-                    <p>Uno desenvolvimento, visão de produto, automação e direção visual para transformar ideias em soluções funcionais, bonitas e prontas para evoluir.</p>
+                    <p class="about-copy__lead">Tecnologia funcional, visual marcante e ambição real.</p>
+                    <p>Sou estudante de Análise e Desenvolvimento de Sistemas e trabalho na criação de sistemas web, automações RPA, sites e produtos digitais.</p>
+                    <p>Gosto de transformar problemas confusos em soluções claras, úteis e visualmente bem construídas.</p>
+                    <p>WRK7 é a assinatura que uso nos meus projetos. Ela representa a forma como gosto de desenvolver: entender o problema, construir algo que funcione de verdade e cuidar para que o resultado também tenha presença.</p>
                 </div>
             </div>
             <div class="about-cards">
                 <article class="about-card">
                     <span class="about-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 9-3 3 3 3M16 9l3 3-3 3M14 5l-4 14"></path></svg></span>
-                    <div><span class="about-card__number">01</span><h3>Desenvolvimento</h3><p>Sistemas e experiências digitais construídos com foco em uso real, performance e uma apresentação visual de alto nível.</p></div>
+                    <div><span class="about-card__number">01</span><h3>Desenvolvimento</h3><p>Sistemas e interfaces construídos para resolver problemas reais com clareza, performance e bom acabamento.</p></div>
                 </article>
                 <article class="about-card">
                     <span class="about-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.2 2.2-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56v.1h-3.1v-.1A1.7 1.7 0 0 0 10.5 18.7a1.7 1.7 0 0 0-1.88.34l-.06.06-2.2-2.2.06-.06A1.7 1.7 0 0 0 6.76 15a1.7 1.7 0 0 0-1.56-1.03h-.1v-3.1h.1A1.7 1.7 0 0 0 6.76 9.84 1.7 1.7 0 0 0 6.42 8l-.06-.06 2.2-2.2.06.06a1.7 1.7 0 0 0 1.88.34 1.7 1.7 0 0 0 1.03-1.56v-.1h3.1v.1a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.88-.34l.06-.06 2.2 2.2-.06.06a1.7 1.7 0 0 0-.34 1.88 1.7 1.7 0 0 0 1.56 1.03h.1v3.1h-.1A1.7 1.7 0 0 0 19.4 15Z"></path></svg></span>
-                    <div><span class="about-card__number">02</span><h3>Automação</h3><p>Processos transformados em fluxos mais rápidos, organizados e inteligentes, sem abrir mão de clareza e boa experiência.</p></div>
+                    <div><span class="about-card__number">02</span><h3>Automação</h3><p>Processos repetitivos transformados em fluxos mais rápidos, organizados e confiáveis.</p></div>
                 </article>
                 <article class="about-card">
                     <span class="about-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"></path><path d="m4 7.5 8 4.5 8-4.5M12 12v9"></path></svg></span>
-                    <div><span class="about-card__number">03</span><h3>Produto</h3><p>Da ideia à interface, soluções pensadas para crescer, gerar valor e entregar beleza além da função.</p></div>
+                    <div><span class="about-card__number">03</span><h3>Produto &amp; visual</h3><p>Da ideia à interface, soluções pensadas para serem úteis, fáceis de usar e visualmente memoráveis.</p></div>
                 </article>
             </div>
         </div>
@@ -321,7 +334,7 @@
             </div>
             <div class="works-grid">
                 <article class="work-card work-card-large">
-                    <img class="work-card-image" src="/assets/images/reestruturacao-comercial.png" alt="Reestruturação Comercial">
+                    <img class="work-card-image" src="/assets/images/reestruturacao-comercial.webp" alt="Reestruturação Comercial">
                     <div class="work-card-overlay"></div>
                     <div class="work-card-content">
                         <span class="work-index">01</span>
@@ -331,7 +344,7 @@
                     </div>
                 </article>
                 <article class="work-card">
-                    <img class="work-card-image" src="/assets/images/programa-transformacao.png" alt="Programa de Transformação">
+                    <img class="work-card-image" src="/assets/images/programa-transformacao.webp" alt="Programa de Transformação">
                     <div class="work-card-overlay"></div>
                     <div class="work-card-content">
                         <span class="work-index">02</span>
@@ -341,7 +354,7 @@
                     </div>
                 </article>
                 <article class="work-card">
-                    <img class="work-card-image" src="/assets/images/eficiencia-operacional.png" alt="Eficiência Operacional">
+                    <img class="work-card-image" src="/assets/images/eficiencia-operacional.webp" alt="Eficiência Operacional">
                     <div class="work-card-overlay"></div>
                     <div class="work-card-content">
                         <span class="work-index">03</span>
@@ -356,13 +369,28 @@
 
     <!-- Creative Statement -->
     <section class="testimonials">
+        <div class="testimonials__glow" aria-hidden="true"></div>
+        <svg class="testimonials__circuit" viewBox="0 0 1440 720" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 104H150l70 70v112l-88 88v156l64 64M0 566h116l58-58v-74l72-72v-170l88-88V0"></path>
+            <path d="M1440 110h-120l-62 62v104l78 78v138l-64 64M1440 586h-106l-64-64v-76l-70-70V214l-82-82V0"></path>
+            <path d="M70 52h180M1190 52h180M104 668h214M1124 668h210"></path>
+        </svg>
+        <div class="testimonials__grid" aria-hidden="true"></div>
+        <div class="testimonials__particles" aria-hidden="true">
+            <span class="statement-node statement-node--solid"></span>
+            <span class="statement-node statement-node--solid"></span>
+            <span class="statement-node statement-node--solid"></span>
+            <span class="statement-node statement-node--solid"></span>
+            <span class="statement-node statement-node--ring"></span>
+            <span class="statement-node statement-node--ring"></span>
+        </div>
         <div class="container">
             <div class="testimonial-slider">
                 <blockquote class="testimonial active">
                     <p>“Mais do que apresentar um automóvel, a experiência transforma movimento, precisão e performance em linguagem digital.”</p>
                     <footer>
                         <cite>Direção criativa</cite>
-                        <span>WRK7</span>
+                        <span>Wesley Gomes / WRK7</span>
                     </footer>
                 </blockquote>
             </div>
@@ -377,7 +405,7 @@
                     <span class="section-number">04</span>
                     <h2 class="contact-title">Vamos conversar sobre seu projeto?</h2>
                     <p class="contact-description">
-                        Estamos prontos para entender suas necessidades e criar uma solução sob medida.
+                        Estou pronto para entender suas necessidades e criar uma solução sob medida.
                     </p>
                     <div class="contact-info">
                         <div class="info-item">

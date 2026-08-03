@@ -45,6 +45,94 @@ body {
     cursor: none;
 }
 
+body.is-loading {
+    overflow: hidden;
+}
+
+/* Loading */
+.site-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: grid;
+    place-items: center;
+    background: var(--color-bg);
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 500ms var(--ease-out), visibility 500ms step-end;
+}
+
+.site-loader--leaving {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.loader-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: max-content;
+    min-width: 8ch;
+    height: 76px;
+    padding: 0 0.3em;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--color-text);
+    user-select: none;
+}
+
+.loader {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background-color: transparent;
+    -webkit-mask: repeating-linear-gradient(90deg, transparent 0 6px, #000 7px 8px);
+    mask: repeating-linear-gradient(90deg, transparent 0 6px, #000 7px 8px);
+}
+
+.loader::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle at 50% 50%, rgba(244, 244, 242, 0.92) 0%, transparent 48%),
+        radial-gradient(circle at 45% 55%, var(--color-accent) 0%, transparent 46%),
+        radial-gradient(circle at 55% 45%, #075e43 0%, transparent 44%);
+    -webkit-mask: radial-gradient(circle at 50% 50%, transparent 0 10%, #000 25%);
+    mask: radial-gradient(circle at 50% 50%, transparent 0 10%, #000 25%);
+    animation: loader-sweep 1.8s cubic-bezier(0.6, 0.8, 0.5, 1) infinite alternate, loader-glow 3.6s ease-in-out infinite;
+}
+
+.loader-letter {
+    display: inline-block;
+    z-index: 2;
+    opacity: 0;
+    animation: loader-letter-anim 3.6s linear infinite;
+    animation-delay: calc(0.12s + (var(--letter-index) * 0.12s));
+}
+
+@keyframes loader-sweep {
+    from { transform: translateX(-55%); }
+    to { transform: translateX(55%); }
+}
+
+@keyframes loader-glow {
+    0%, 100% { opacity: 0; }
+    18% { opacity: 1; }
+    66% { opacity: 0; }
+}
+
+@keyframes loader-letter-anim {
+    0% { opacity: 0; }
+    5% { opacity: 1; text-shadow: 0 0 14px rgba(18, 201, 138, 0.82); transform: scale(1.08) translateY(-2px); }
+    20% { opacity: 0.28; }
+    100% { opacity: 0; }
+}
+
 /* Custom Cursor */
 .cursor, .cursor-follower {
     position: fixed;
@@ -94,7 +182,11 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    mix-blend-mode: difference;
+    background: rgba(8, 10, 9, 0.72);
+    border-bottom: 1px solid rgba(244, 244, 242, 0.08);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    transition: background 200ms ease, border-color 200ms ease;
 }
 
 .logo {
@@ -715,10 +807,10 @@ section {
     transition: opacity 400ms ease, transform 700ms var(--ease-out);
 }
 
-.service-item:nth-child(1)::after { background-image: url('/assets/images/reestruturacao-comercial.png'); }
-.service-item:nth-child(2)::after { background-image: url('/assets/images/programa-transformacao.png'); }
-.service-item:nth-child(3)::after { background-image: url('/assets/images/eficiencia-operacional.png'); }
-.service-item:nth-child(4)::after { background-image: url('/assets/images/carro 4.png'); }
+.service-item:nth-child(1)::after { background-image: url('/assets/images/reestruturacao-comercial.webp'); }
+.service-item:nth-child(2)::after { background-image: url('/assets/images/programa-transformacao.webp'); }
+.service-item:nth-child(3)::after { background-image: url('/assets/images/eficiencia-operacional.webp'); }
+.service-item:nth-child(4)::after { background-image: url('/assets/images/carro-4.webp'); }
 
 .service-content,
 .service-arrow {
@@ -780,7 +872,7 @@ section {
     padding-block: 5.5rem 1.35rem;
     background:
         linear-gradient(90deg, rgba(8, 10, 9, 0.98) 0%, rgba(8, 10, 9, 0.78) 58%, rgba(8, 10, 9, 0.5) 100%),
-        url('/assets/images/porsche-farol.png') right top / auto 100% no-repeat,
+        url('/assets/images/porsche-farol.webp') right top / auto 100% no-repeat,
         var(--color-bg-light);
 }
 
@@ -1246,17 +1338,17 @@ section {
 }
 
 .about-manifesto h2 {
-    max-width: 9.4ch;
-    margin-bottom: 2.15rem;
-    font-size: clamp(3.25rem, 4.75vw, 5.35rem);
-    line-height: 0.96;
+    max-width: 10ch;
+    margin-bottom: 1.65rem;
+    font-size: clamp(2.8rem, 4vw, 4.5rem);
+    line-height: 1;
     text-wrap: balance;
 }
 
 .about-manifesto > p {
-    max-width: 13ch;
-    font-size: clamp(2.2rem, 3.35vw, 3.8rem);
-    line-height: 1.08;
+    max-width: 18ch;
+    font-size: clamp(1.65rem, 2.45vw, 2.7rem);
+    line-height: 1.12;
     text-wrap: balance;
 }
 
@@ -1310,6 +1402,10 @@ section {
     color: var(--color-text-muted);
     font-size: 0.94rem;
     line-height: 1.72;
+}
+
+.about-copy > p + p {
+    margin-top: 1.1rem;
 }
 
 .about-cards {
@@ -1566,38 +1662,163 @@ section {
     box-shadow: 0 0 0 1px rgba(18, 201, 138, 0.08), 0 20px 60px rgba(0, 0, 0, 0.35);
 }
 
-/* Testimonials */
+/* Creative statement */
 .testimonials {
-    background: var(--color-bg-light);
+    position: relative;
+    isolation: isolate;
+    min-height: min(720px, 78vh);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #070908;
     text-align: center;
 }
 
+.testimonials::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -4;
+    opacity: 0.2;
+    background-image: radial-gradient(rgba(244, 244, 242, 0.38) 0.65px, transparent 0.8px);
+    background-size: 9px 9px;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 0%, transparent 72%);
+    mask-image: radial-gradient(ellipse at center, #000 0%, transparent 72%);
+}
+
+.testimonials__glow {
+    position: absolute;
+    z-index: -3;
+    width: min(58vw, 760px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(18, 201, 138, 0.28), rgba(18, 201, 138, 0.09) 30%, transparent 68%);
+    filter: blur(16px);
+    animation: statement-glow 7s ease-in-out infinite alternate;
+}
+
+.testimonials__grid {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    opacity: 0.2;
+    background-image: linear-gradient(rgba(18, 201, 138, 0.14) 1px, transparent 1px), linear-gradient(90deg, rgba(18, 201, 138, 0.14) 1px, transparent 1px);
+    background-size: 68px 68px;
+    -webkit-mask-image: linear-gradient(90deg, #000, transparent 18% 82%, #000);
+    mask-image: linear-gradient(90deg, #000, transparent 18% 82%, #000);
+}
+
+.testimonials__circuit {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: rgba(18, 201, 138, 0.2);
+    stroke-width: 1;
+}
+
+.testimonials__circuit path {
+    stroke-dasharray: 4 7;
+    animation: statement-circuit 14s linear infinite;
+}
+
+.testimonials__particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.statement-node {
+    --node-x: 50%;
+    --node-y: 50%;
+    --node-delay: 0s;
+    position: absolute;
+    top: var(--node-y);
+    left: var(--node-x);
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    box-shadow: 0 0 15px rgba(18, 201, 138, 0.95);
+    opacity: 0;
+    animation: statement-node 5s ease-in-out infinite;
+    animation-delay: var(--node-delay);
+}
+
+.statement-node--ring {
+    width: 30px;
+    height: 30px;
+    background: transparent;
+    border: 1px solid var(--color-accent);
+    box-shadow: 0 0 16px rgba(18, 201, 138, 0.36), inset 0 0 10px rgba(18, 201, 138, 0.13);
+    animation-duration: 6.5s;
+}
+
+.testimonial-slider,
 .testimonial {
-    max-width: 800px;
+    position: relative;
+    z-index: 1;
+}
+
+.testimonial {
+    max-width: 880px;
     margin: 0 auto;
 }
 
 .testimonial p {
-    font-family: var(--font-display);
-    font-size: clamp(1.5rem, 3vw, 2rem);
+    margin-bottom: 2.7rem;
+    font-family: var(--font-body);
+    font-size: clamp(1.7rem, 3vw, 2.5rem);
     font-weight: 500;
-    line-height: 1.4;
-    margin-bottom: var(--spacing-md);
+    line-height: 1.46;
+    letter-spacing: -0.025em;
+    text-shadow: 0 0 20px rgba(0, 0, 0, 0.78);
 }
 
 .testimonial cite {
-    font-family: var(--font-display);
+    margin-bottom: 0.35rem;
+    font-family: var(--font-body);
     font-size: 1rem;
-    font-weight: 600;
+    font-weight: 800;
     font-style: normal;
     display: block;
 }
 
 .testimonial footer span {
-    font-size: 0.875rem;
     color: var(--color-accent);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+@keyframes statement-glow {
+    from { transform: scale(0.84); opacity: 0.65; }
+    to { transform: scale(1.16); opacity: 1; }
+}
+
+@keyframes statement-circuit {
+    to { stroke-dashoffset: -220; }
+}
+
+@keyframes statement-node {
+    0%, 100% { opacity: 0; transform: scale(0.2); }
+    14%, 62% { opacity: 1; }
+    30% { transform: scale(1.18); }
+    76% { opacity: 0; transform: scale(0.55); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .testimonials__glow,
+    .testimonials__circuit path,
+    .statement-node {
+        animation: none;
+    }
+
+    .statement-node {
+        opacity: 0.72;
+    }
 }
 
 /* Contact */
